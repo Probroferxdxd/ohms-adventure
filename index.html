@@ -1,0 +1,191 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080d1b" />
+    <title>OHM'S ADVENTURE â€” El viaje del circuito</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="css/challenge-dialog.css" />
+    <link rel="stylesheet" href="css/academic-lab.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="startScreen" class="screen start-screen">
+        <div class="hero-copy">
+          <p class="eyebrow">UNA AVENTURA DE ELECTRODINÃMICA</p>
+          <h1>OHMS<br /><span>ADVENTURE</span></h1>
+          <div class="hero-actions">
+            <button id="playButton" class="button button-primary">
+              INICIAR AVENTURA</button>
+            <button id="levelsButton" class="button button-quiet">
+              SELECCIONAR NIVEL</button>
+            <button
+              id="menuMusicButton"
+              class="button button-quiet"
+              type="button"
+              aria-pressed="false"
+            >
+              <i class="fa-solid fa-volume-high" aria-hidden="true"></i> ACTIVAR
+              MUSICA
+            </button>
+          </div>
+          <p class="hint-line">
+            <kbd>A</kbd><kbd>D</kbd> moverse <kbd>W</kbd
+            ><kbd>ESPACIO</kbd> saltar <kbd>E</kbd> interactuar
+          </p>
+        </div>
+        <div class="hero-art" aria-label="Volt en un circuito iluminado">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="circuit-path path-a"></div>
+          <div class="circuit-path path-b"></div>
+          <div class="hero-bolt">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          </div>
+          <div class="hero-volt"><span>+</span></div>
+          <div class="hero-chip">VOLTAJE<br /><b>12.0 V</b></div>
+          <div class="hero-label">SECTOR 01 <i>â— ACTIVO</i></div>
+        </div>
+      </section>
+      <section id="gameScreen" class="screen game-screen hidden">
+        <div class="game-top">
+          <div class="level-heading">
+            <span class="level-tag" id="levelTag">NIVEL 01</span>
+            <h2 id="levelName">El puente de Ohm</h2>
+            <p id="levelConcept">LEY DE OHM Â· ACTIVA EL PUENTE</p>
+          </div>
+          <div class="game-stats">
+            <div class="stat">
+              <small>VIDAS</small><b id="livesValue">â™¥ â™¥ â™¥</b>
+            </div>
+            <div class="stat">
+              <small>ENERGÃA</small><b id="energyValue">00</b>
+            </div>
+            <div class="stat">
+              <small>PUNTOS</small><b id="scoreValue">0000</b>
+            </div>
+            <button id="pauseButton" class="icon-button" aria-label="Pausar">
+              <i class="fa-solid fa-pause" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div
+          id="devToolbar"
+          class="dev-toolbar hidden"
+          aria-label="Herramientas de desarrollo"
+        >
+          <label
+            >OBJETO
+            <select id="devObject">
+              <option value="solid">Muro</option>
+              <option value="hazard">Peligro</option>
+              <option value="gate">Puerta eléctrica</option>
+              <option value="enemy">Enemigo</option>
+              <option value="collectible">Coleccionable</option>
+              <option value="panel">Panel eléctrico</option>
+              <option value="checkpoint">Punto de control</option>
+              <option value="exit">Salida</option>
+              <option value="spawn">Inicio del jugador</option>
+            </select>
+          </label>
+          <label
+            >TAMAÑO
+            <select id="devSize">
+              <option value="64">64 × 64</option>
+              <option value="128">128 × 64</option>
+              <option value="64x128">64 × 128</option>
+              <option value="192">192 × 64</option>
+            </select>
+          </label>
+          <button id="devDelete" type="button">BORRAR: NO</button>
+          <button id="devExport" type="button">COPIAR NIVEL</button>
+          <button id="devClose" type="button">CERRAR EDITOR</button>
+          <span id="devStatus" role="status"
+            >Clic en el escenario para colocar.</span
+          >
+        </div>
+        <div class="canvas-frame">
+          <canvas
+            id="gameCanvas"
+            width="1280"
+            height="720"
+            aria-label="Juego de plataformas Ohm's Adventure"
+          ></canvas>
+          <div id="gameToast" class="game-toast hidden"></div>
+          <div id="worldPrompt" class="world-prompt hidden">
+            <kbd>E</kbd><span>INTERACTUAR</span>
+          </div>
+          <div class="canvas-help">
+            <span><kbd>A</kbd><kbd>D</kbd> MOVER</span
+            ><span><kbd>W</kbd> / <kbd>ESPACIO</kbd> SALTAR</span
+            ><span><kbd>E</kbd> INTERACTUAR</span
+            ><span><kbd>ESC</kbd> PAUSA</span>
+          </div>
+        </div>
+        <div class="game-footer">
+          <div class="objective">
+            <span class="objective-icon"
+              ><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span
+            ><span
+              ><small>OBJETIVO ACTUAL</small
+              ><b id="objectiveText">Encuentra el panel elÃ©ctrico</b></span
+            >
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>PROGRESO</span><b id="progressText">0%</b>
+            </div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+          </div>
+          <div class="timer">
+            <small>TIEMPO</small><b id="timerValue">00:00</b>
+          </div>
+        </div>
+      </section>
+      <footer class="site-footer">
+        <span>Â© 2026 OHM'S ADVENTURE</span
+        ><span>UNA EXPERIENCIA DE APRENDIZAJE INTERACTIVO</span
+        ><button id="howButton" class="footer-link">CÃ“MO JUGAR</button
+        ><button id="conceptButton" class="footer-link">CONCEPTOS</button
+        ><button id="libraryButton" class="footer-link">BIBLIOTECA</button
+        ><button id="resultsButton" class="footer-link">RESULTADOS</button>
+      </footer>
+    </main>
+    <div
+      id="overlay"
+      class="overlay hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dialogTitle"
+    >
+      <div class="dialog-card">
+        <button id="closeDialog" class="dialog-close" aria-label="Cerrar">
+          Ã—
+        </button>
+        <div id="dialogContent"></div>
+      </div>
+    </div>
+    <audio
+      id="introAudio"
+      src="audio/intro-audio.mp3"
+      preload="auto"
+      loop
+      autoplay
+    ></audio>
+    <audio
+      id="levelAudio"
+      src="audio/level-audio.mp3"
+      preload="auto"
+      loop
+    ></audio>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
+
+

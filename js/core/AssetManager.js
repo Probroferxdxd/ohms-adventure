@@ -1,0 +1,1 @@
+export class AssetManager{constructor(){this.images=new Map()}loadImage(key,src){if(this.images.has(key))return Promise.resolve(this.images.get(key));return new Promise(resolve=>{const image=new Image();image.onload=()=>{this.images.set(key,image);resolve(image)};image.onerror=()=>resolve(null);image.src=src})}get(key){return this.images.get(key)??null}}

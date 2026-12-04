@@ -1,0 +1,2 @@
+export const GAME={width:1280,height:720,gravity:1850,moveSpeed:330,acceleration:2100,jumpSpeed:690,coyoteTime:.11,jumpBuffer:.13,fixedStep:1/120};
+export const PLAYER_SPRITE={enabled:false,src:'./assets/sprites/volt.png',frameWidth:32,frameHeight:32,scale:1.5,animations:{idle:{row:0,frames:4,fps:6},run:{row:1,frames:6,fps:12},jump:{row:2,frames:2,fps:8},fall:{row:3,frames:2,fps:8},hurt:{row:4,frames:2,fps:8},death:{row:5,frames:4,fps:8}}};
